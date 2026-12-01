@@ -265,6 +265,7 @@ def build_study(s, prev, nxt):
         site = f'<div><dt>Website</dt><dd><a href="{s["url"]}" target="_blank" rel="noopener">{html.escape(label)}</a></dd></div>'
     else:
         site = f'<div><dt>Year</dt><dd>{html.escape(s.get("year", ""))}</dd></div>'
+    country_row = f'            <div><dt>Country</dt><dd>{html.escape(s["country"])}</dd></div>\n' if s.get("country") else ""
     cw, ch = img_size(s["cover"])
     pager = "" if prev is s else f"""          <div class="cs-pager reveal">
             <a href="{prev['slug']}.html"><div class="lab">← Previous</div><div class="nm">{html.escape(prev['name'])}</div></a>
@@ -288,8 +289,7 @@ def build_study(s, prev, nxt):
           <p class="cs-story reveal">{html.escape(s['description'])}</p>
           <dl class="cs-facts reveal">
             <div><dt>Client</dt><dd>{html.escape(s['name'])}</dd></div>
-            <div><dt>Country</dt><dd>{html.escape(s['country'])}</dd></div>
-            <div><dt>Scope</dt><dd>{html.escape(s['scope'])}</dd></div>
+{country_row}            <div><dt>Scope</dt><dd>{html.escape(s['scope'])}</dd></div>
             {site}
           </dl>
           <div class="cs-open-row reveal">
